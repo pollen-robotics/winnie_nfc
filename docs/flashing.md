@@ -16,7 +16,8 @@ its serial number.
 
 ## Requirements
 
-- A Windows PC: WCH's configuration tool only runs on Windows
+- A Windows PC: WCH's configuration tool only runs on Windows. On Linux,
+  including a board already mounted in a robot, see [On Linux](#on-linux)
 - The configuration file for the board's revision, from
   [`docs/usb-config/`](usb-config/):
 
@@ -66,6 +67,31 @@ winnie-nfc doctor
 
 Without the driver, the product string can also be checked from PowerShell or
 from `/dev/serial/by-id/` on Linux, as shown in
+[USB identity](hardware.md#usb-identity).
+
+## On Linux
+
+[`tools/flash_usb_identity.py`](../tools/flash_usb_identity.py) writes the
+same configuration file over USB, without WCH's driver or tool. It never opens
+the serial port. It needs `pyusb` and a libusb backend (`libusb-package`, or
+the system's libusb), both already in a Reachy Mini's daemon virtualenv, and
+root to write to the USB device.
+
+The tool refuses to run unless exactly one `1a86:55d3` device is plugged in: a
+Reachy Mini Lite's motor bus uses the same bridge, so unplug it first.
+
+```bash
+# 1. Read only: prints the current and target identities, saves a backup
+sudo .venv/bin/python tools/flash_usb_identity.py docs/usb-config/WinnieNFC-A3.cfg
+
+# 2. Write, then read back and compare
+sudo .venv/bin/python tools/flash_usb_identity.py docs/usb-config/WinnieNFC-A3.cfg --write
+```
+
+On a robot, stop the daemon's NFC reader first
+(`POST /api/nfc/enabled` with `{"enabled": false}`), and use
+`/venvs/mini_daemon/bin/python`. Then unplug and replug the board (on a robot,
+power it off and on) and check `/dev/serial/by-id/` as in
 [USB identity](hardware.md#usb-identity).
 
 ## Restoring the defaults

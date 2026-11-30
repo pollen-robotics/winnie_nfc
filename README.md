@@ -113,7 +113,7 @@ batch writing and comparing hosts.
 ## Documentation
 
 - [Flashing the board](https://github.com/pollen-robotics/winnie_nfc/blob/main/docs/flashing.md): writing the USB product
-  string to a new board, on Windows
+  string to a new board, on Windows or Linux
 - [Test procedure](https://github.com/pollen-robotics/winnie_nfc/blob/main/docs/test-procedure.md): hardware validation step by step,
   known pitfalls
 - [Hardware notes](https://github.com/pollen-robotics/winnie_nfc/blob/main/docs/hardware.md): the reader chip and the serial link,
