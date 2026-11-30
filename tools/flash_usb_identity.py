@@ -110,10 +110,10 @@ def _write_byte(dev, offset, value):
 
 
 def _find_device():
-    import usb.core
+    import usb.core  # ty: ignore[unresolved-import]  # not a package dependency
 
     try:
-        import libusb_package
+        import libusb_package  # ty: ignore[unresolved-import]
 
         backend = libusb_package.get_libusb1_backend()
     except ImportError:
