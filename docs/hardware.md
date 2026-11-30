@@ -27,7 +27,8 @@ apart, and neither does `/dev/ttyACM0`, which goes to whichever enumerates
 first.
 
 Each board therefore has its product string flashed to `Winnie NFC <version>`
-(`Winnie NFC A3`), the IDs staying unchanged. The driver finds the board by
+(`Winnie NFC A3`), the IDs staying unchanged: see
+[Flashing the board](flashing.md). The driver finds the board by
 that string when no port is given, and `winnie-nfc doctor` checks it before
 opening a port.
 
