@@ -30,3 +30,11 @@ jobs:
       # The package itself, for ty to resolve pyserial.
       - run: pip install . ty==0.0.94  # pinned: 0.0.x, rules still change
       - run: ty check --python "$(command -v python)"
+
+  lock:
+    # CI installs with pip, so nothing else notices a stale uv.lock.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+      - run: uv lock --check
