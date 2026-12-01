@@ -2,9 +2,11 @@
 
 The board's CH343 bridge leaves the factory as WCH's 1a86:55d3, product string
 "USB Single Serial" — the same identity as other devices built on that bridge,
-a Reachy Mini Lite's motor bus among them. Each board therefore has its product
-string flashed to "Winnie NFC <version>" (see docs/hardware.md), and that string
-is what identifies it. The OS reports it without the port being opened.
+a Reachy Mini Lite's motor bus among them. A board therefore has its product
+string flashed to "Winnie NFC <version>" (see docs/flashing.md), and that string
+is what identifies it when no port is given. The OS reports it without the port
+being opened. Flashing is required for the Reachy Mini daemon, which finds the
+board the same way; an unflashed board is only reached through an explicit port.
 
 On Windows, pyserial does not report it: it is read from the OS (_win32.py).
 """

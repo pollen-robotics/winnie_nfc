@@ -18,6 +18,10 @@ Run them from the root of the repository.
 
 # measure the reader's performance on this host, to compare hosts
 .venv/bin/python tools/bench.py run --out pc.json
+
+# flash a new board's USB identity from Linux, for the Reachy Mini daemon
+# (read only without --write; see docs/flashing.md)
+sudo .venv/bin/python tools/flash_usb_identity.py docs/usb-config/WinnieNFC-A3.cfg
 ```
 
 `read.py` first checks that the board answers, then only prints changes: a tag

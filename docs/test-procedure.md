@@ -66,8 +66,11 @@ The port is not necessarily `ttyACM0`: on a Reachy Mini Lite host, the motor
 bus may come first.
 
 **If the board's link contains `USB_Single_Serial` instead:** the board was
-never flashed. Flash it before going further: neither the driver nor
-`winnie-nfc doctor` opens a port without the `Winnie NFC` product string. Other
+never flashed. Without the `Winnie NFC` product string, the driver does not
+find the board on its own and `winnie-nfc doctor` stops at step 1. Either
+[flash it](flashing.md) (needed for a board that will go into a Reachy Mini),
+or give its port and `--unflashed` in the steps below:
+`winnie-nfc --port /dev/ttyACM<n> doctor --unflashed`. Other
 devices on the same bridge, such as a Lite's motor bus, show the same name:
 unplug the board to see which link is its.
 
