@@ -6,9 +6,15 @@ same configuration file as the Windows procedure (docs/usb-config/). The serial
 port is never opened, so nothing reaches the CLRC663.
 
 Without --write, only reads the EEPROM, saves it to a backup file and prints
-what would be written. With --write, writes the bytes that differ, then reads
-the EEPROM back and fails on any mismatch. Unplug and replug the board (power
-off and on a robot) for the new identity to show up.
+what would be written. With --write, asks for confirmation, writes the bytes
+that differ, then reads the EEPROM back and fails on any mismatch. Unplug and
+replug the board (power off and on a robot) for the new identity to show up.
+
+The tool cannot tell the board from another device on the same bridge: a
+Reachy Mini Lite's motor bus reports the same IDs and the same default product
+string. Flashing that bus by mistake would make the daemon take it for the NFC
+board. Hence the confirmation, which names the device by its USB location so
+that it can be checked against `lsusb` with the board unplugged.
 
 Needs pyusb and a libusb backend (libusb-package, or the system's libusb), and
 write access to the USB device: root, or a udev rule.
@@ -96,6 +102,27 @@ def describe(image):
     )
 
 
+def location(dev):
+    """Where the device sits on USB, as lsusb names it."""
+    return f"bus {dev.bus:03d} device {dev.address:03d}"
+
+
+def confirm(dev, current, ask=input):
+    """Whether the user confirms that `dev` is the Winnie board to flash."""
+    print(
+        f"\nAbout to flash the {WCH_VID:04x}:{CH343_PID:04x} device at "
+        f"{location(dev)}, product {usb_string(current, 0x28)!r}.\n"
+        "A Reachy Mini Lite's motor bus has the same identity: make sure this "
+        "is the NFC board.\nUnplugging the board must make this device "
+        f"disappear from `lsusb -d {WCH_VID:04x}:{CH343_PID:04x}`."
+    )
+    try:
+        answer = ask("Type 'yes' to flash it: ")
+    except EOFError:
+        answer = ""
+    return answer.strip().lower() == "yes"
+
+
 def _read(dev):
     return bytearray(
         dev.ctrl_transfer(0xC0, 0x54, offset << 8, 0xA001, 1, timeout=800)[0]
@@ -152,6 +179,7 @@ def main():
     dev = _find_device()
     current = _read(dev)
     target = build_image(current, cfg)
+    print(f"device:  {location(dev)}")
     print(f"current: {describe(current)}")
     print(f"target:  {describe(target)}")
     if not args.write:
@@ -163,6 +191,11 @@ def main():
         return 0
 
     changed = [(i, v) for i, v in enumerate(target) if v != current[i]]
+    if not changed:
+        print("already flashed with this configuration: nothing to write.")
+        return 0
+    if not confirm(dev, current):
+        sys.exit("not confirmed: nothing written")
     print(f"writing {len(changed)} bytes")
     for offset, value in changed:
         _write_byte(dev, offset, value)

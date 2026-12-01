@@ -148,16 +148,29 @@ It never opens the serial port.
 
 ### Board alone
 
-1. Plug only the board into the PC.
+1. Plug only the board into the PC, and check that it is the only
+   `1a86:55d3` device, and that it is the board:
+
+   ```bash
+   lsusb -d 1a86:55d3    # exactly one line: note its bus and device numbers
+   ```
+
+   Unplug the board: the line must disappear. Then plug it back in. If the line
+   stays, it is another device on the same bridge, such as a Reachy Mini Lite's
+   motor bus: do not flash it, the daemon would take it for the NFC board.
 2. Flash it:
 
    ```bash
-   # Read only: prints the current and target identities, saves a backup
+   # Read only: prints the device, the current and target identities, saves a backup
    sudo .venv/bin/python tools/flash_usb_identity.py docs/usb-config/WinnieNFC-A3.cfg
 
    # Write, then read back and compare: fails on any mismatch
    sudo .venv/bin/python tools/flash_usb_identity.py docs/usb-config/WinnieNFC-A3.cfg --write
    ```
+
+   Before writing, the tool shows the device's bus and device numbers and asks
+   for confirmation. Check them against `lsusb -d 1a86:55d3` (they change
+   each time the board is plugged in), then type `yes`.
 
 3. Unplug and replug the board: the new identity only takes effect after a
    power cycle.
@@ -193,6 +206,10 @@ virtualenv, which already has `pyusb` and libusb:
    # Write, then read back and compare: fails on any mismatch
    sudo /venvs/mini_daemon/bin/python tools/flash_usb_identity.py docs/usb-config/WinnieNFC-A3.cfg --write
    ```
+
+   Before writing, the tool asks for confirmation: type `yes`. In a Wireless,
+   the motors use the Raspberry Pi's UART, so the only `1a86:55d3` device is
+   the board.
 
 3. Power the robot off and on: the new identity only takes effect after a
    power cycle.

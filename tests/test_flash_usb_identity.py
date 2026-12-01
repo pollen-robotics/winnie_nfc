@@ -41,3 +41,27 @@ def test_the_image_holds_the_strings():
 def test_a_string_the_cfg_byte_disables_is_refused():
     with pytest.raises(ValueError, match="SN"):
         flash.build_image(bytearray(A3_IMAGE), {**A3_CFG, "SN": "0001"})
+
+
+class FakeDevice:
+    bus, address = 3, 7
+
+
+@pytest.mark.parametrize("answer", ["yes", "YES", " yes\n"])
+def test_writing_goes_on_once_confirmed(answer, capsys):
+    assert flash.confirm(FakeDevice(), A3_IMAGE, ask=lambda _: answer)
+    out = capsys.readouterr().out
+    assert "bus 003 device 007" in out
+    assert "motor bus" in out
+
+
+@pytest.mark.parametrize("answer", ["", "y", "no", "oui"])
+def test_writing_stops_without_a_yes(answer):
+    assert not flash.confirm(FakeDevice(), A3_IMAGE, ask=lambda _: answer)
+
+
+def test_writing_stops_without_a_terminal():
+    def no_input(_):
+        raise EOFError
+
+    assert not flash.confirm(FakeDevice(), A3_IMAGE, ask=no_input)
