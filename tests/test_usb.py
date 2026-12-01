@@ -136,7 +136,9 @@ def test_doctor_finds_the_board_when_no_port_is_given(plugged, doctor):
 def test_doctor_never_opens_an_unflashed_board(plugged, doctor, capsys):
     plugged(("/dev/ttyACM0", "USB Single Serial"))
     assert doctor("--port", "/dev/ttyACM0", "doctor") == 1
-    assert "flash it" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "docs/flashing.md" in out
+    assert "winnie-nfc --port /dev/ttyACM0 doctor --unflashed" in out
 
 
 def test_doctor_finds_the_board_on_windows(plugged, doctor):

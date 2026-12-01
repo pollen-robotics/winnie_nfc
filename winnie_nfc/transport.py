@@ -45,7 +45,8 @@ def find_port():
         raise TransportError(
             f"no Winnie board found: no USB serial port reports the product "
             f"string '{usb.PRODUCT_PREFIX} <version>'. Plug the board in, or "
-            f"give its port explicitly."
+            f"give its port explicitly (an unflashed board is only reached "
+            f"that way, see docs/flashing.md)."
         )
     if len(ports) > 1:
         raise TransportError(

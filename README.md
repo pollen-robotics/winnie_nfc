@@ -10,11 +10,12 @@ command-line tool.
 ## Requirements
 
 - Linux or Windows, Python ≥ 3.9
-- The Winnie NFC board (`ASE01209`), revisions A1 to A3, plugged in over USB,
-  with its USB product string flashed to `Winnie NFC <version>`: that is how
-  the driver finds it (see
-  [USB identity](https://github.com/pollen-robotics/winnie_nfc/blob/main/docs/hardware.md#usb-identity),
-  and [Flashing the board](https://github.com/pollen-robotics/winnie_nfc/blob/main/docs/flashing.md) to set it)
+- The Winnie NFC board (`ASE01209`), revisions A1 to A3, plugged in over USB.
+  The driver finds it by its USB product string `Winnie NFC <version>`, or
+  takes its port explicitly. Boards normally come already flashed with that
+  string; an unflashed board must be flashed to be used with the Reachy Mini
+  daemon, and is otherwise usable as is (see
+  [Flashing the board](https://github.com/pollen-robotics/winnie_nfc/blob/main/docs/flashing.md))
 - On Linux, read/write access to the serial port: add your user to the
   `dialout` group
 
@@ -113,7 +114,7 @@ batch writing and comparing hosts.
 ## Documentation
 
 - [Flashing the board](https://github.com/pollen-robotics/winnie_nfc/blob/main/docs/flashing.md): writing the USB product
-  string to a new board, on Windows or Linux
+  string to an unflashed board (needed for the Reachy Mini daemon), on Windows or Linux
 - [Test procedure](https://github.com/pollen-robotics/winnie_nfc/blob/main/docs/test-procedure.md): hardware validation step by step,
   known pitfalls
 - [Hardware notes](https://github.com/pollen-robotics/winnie_nfc/blob/main/docs/hardware.md): the reader chip and the serial link,

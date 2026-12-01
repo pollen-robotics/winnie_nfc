@@ -127,7 +127,9 @@ def _find_device():
         # A Reachy Mini Lite's motor bus uses the same bridge and IDs.
         sys.exit(
             f"expected exactly one {WCH_VID:04x}:{CH343_PID:04x} device, "
-            f"found {len(devices)}: unplug the others"
+            f"found {len(devices)}: unplug the others. In a Reachy Mini Lite, "
+            f"the board shares a hub with the motor bus: flash it before "
+            f"assembly (see docs/flashing.md)"
         )
     return devices[0]
 

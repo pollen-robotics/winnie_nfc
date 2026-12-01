@@ -84,10 +84,12 @@ def cmd_doctor(args):
 
     ok, _, _ = _step("USB identity", step_usb)
     if not ok:
+        port = args.port or "<port>"
         print(
             f"\n-> {PLUGGED_HINT}\n"
-            "   An unflashed board reports 'USB Single Serial': flash it, see\n"
-            "   docs/hardware.md. --unflashed to go on anyway."
+            "   An unflashed board reports 'USB Single Serial'. To use it with\n"
+            "   the Reachy Mini daemon, flash it: see docs/flashing.md. Otherwise\n"
+            f"   give its port: winnie-nfc --port {port} doctor --unflashed"
         )
         return 1
 

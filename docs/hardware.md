@@ -30,7 +30,8 @@ Each board therefore has its product string flashed to `Winnie NFC <version>`
 (`Winnie NFC A3`), the IDs staying unchanged: see
 [Flashing the board](flashing.md). The driver finds the board by
 that string when no port is given, and `winnie-nfc doctor` checks it before
-opening a port.
+opening a port. The Reachy Mini daemon only uses a board that reports it; an
+unflashed board can still be used with the driver by giving its port.
 
 To check a board without opening its port:
 
